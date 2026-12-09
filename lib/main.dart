@@ -1,3 +1,4 @@
+import 'package:cupertino_ui/cupertino_ui.dart' show GlobalCupertinoLocalizations;
 import 'package:dio/dio.dart';
 import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
@@ -47,7 +48,7 @@ class NoticeBoardApp extends StatelessWidget {
       theme: AppTheme.light,
       darkTheme: AppTheme.dark,
       themeMode: ThemeMode.system,
-      localizationsDelegates: context.localizationDelegates,
+      localizationsDelegates: [...context.localizationDelegates, GlobalMaterialLocalizations.delegate, GlobalCupertinoLocalizations.delegate],
       supportedLocales: context.supportedLocales,
       locale: context.locale,
       routerConfig: appRouter,

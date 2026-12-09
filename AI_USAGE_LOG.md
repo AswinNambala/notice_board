@@ -34,3 +34,15 @@ This file records the prompts used while building `notice_board` ("Notice 101"),
 
 **Outcome:**
 - Upgraded `com.android.application` from `9.1.0` to `9.1.1` in `android/settings.gradle.kts` on `fix/upgrade-agp-version` and merged into `develop`.
+
+---
+
+## Prompt 3
+
+**Tool / Assistant:** Antigravity
+
+**Prompt:**
+> Shared runtime localization warning when switching to `bn`: `A MaterialLocalizations delegate that supports the bn locale was not found` and `A CupertinoLocalizations delegate that supports the bn locale was not found`.
+
+**Outcome:**
+- Added `material_ui`'s `GlobalMaterialLocalizations.delegate` and `cupertino_ui`'s `GlobalCupertinoLocalizations.delegate` alongside `...context.localizationDelegates` in `lib/main.dart` on `fix/bn-localization-delegates` and merged into `develop`.
