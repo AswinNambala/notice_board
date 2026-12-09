@@ -91,11 +91,12 @@ class NoticesScreen extends ConsumerWidget {
                     separatorBuilder: (_, _) => SizedBox(height: spacing.md),
                     itemBuilder: (context, index) {
                       final notice = items[index];
-                      return NoticeCard(
+                      return _SwipeableNoticeTile(
                         key: ValueKey(notice.id),
                         notice: notice,
                         isExpanded: state.expandedNoticeId == notice.id,
                         onTap: () => ref.read(noticesControllerProvider.notifier).toggleExpandAndMarkRead(notice.id),
+                        onSwipeToggleRead: () => _handleSwipeToggleRead(context, ref, notice),
                       );
                     },
                   );
@@ -110,6 +111,40 @@ class NoticesScreen extends ConsumerWidget {
 
   void _openDebugSheet(BuildContext context) {
     showModalBottomSheet<void>(context: context, builder: (_) => const NoticeDebugSheet());
+  }
+
+  Future<void> _handleSwipeToggleRead(BuildContext context, WidgetRef ref, Notice notice) async {
+    final notifier = ref.read(noticesControllerProvider.notifier);
+    final messenger = ScaffoldMessenger.of(context);
+    messenger.hideCurrentSnackBar();
+
+    if (notice.isRead) {
+      await notifier.markAsUnread(notice.id);
+      if (!context.mounted) return;
+      final current = ref.read(noticesControllerProvider).asData?.value;
+      final didFlip = current?.notices.any((n) => n.id == notice.id && !n.isRead) ?? false;
+      if (didFlip) {
+        messenger.showSnackBar(
+          SnackBar(
+            content: Text('snackbar.marked_unread'.tr()),
+            action: SnackBarAction(label: 'snackbar.undo'.tr(), onPressed: () => notifier.markAsRead(notice.id)),
+          ),
+        );
+      }
+    } else {
+      await notifier.markAsRead(notice.id);
+      if (!context.mounted) return;
+      final current = ref.read(noticesControllerProvider).asData?.value;
+      final didFlip = current?.notices.any((n) => n.id == notice.id && n.isRead) ?? false;
+      if (didFlip) {
+        messenger.showSnackBar(
+          SnackBar(
+            content: Text('snackbar.marked_read'.tr()),
+            action: SnackBarAction(label: 'snackbar.undo'.tr(), onPressed: () => notifier.markAsUnread(notice.id)),
+          ),
+        );
+      }
+    }
   }
 
   void _showRollbackSnackBar(BuildContext context, WidgetRef ref, NoticeFeedback feedback) {
@@ -172,6 +207,20 @@ class _FilterChipRow extends StatelessWidget {
             labelStyle: _chipTextStyle(theme, selectedFilter == NoticeFilter.unread),
             onSelected: enabled ? (_) => onSelect(NoticeFilter.unread) : null,
           ),
+          SizedBox(width: spacing.sm),
+          ChoiceChip(
+            label: Text('filters.exams'.tr()),
+            selected: selectedFilter == NoticeFilter.exams,
+            labelStyle: _chipTextStyle(theme, selectedFilter == NoticeFilter.exams),
+            onSelected: enabled ? (_) => onSelect(NoticeFilter.exams) : null,
+          ),
+          SizedBox(width: spacing.sm),
+          ChoiceChip(
+            label: Text('filters.classes'.tr()),
+            selected: selectedFilter == NoticeFilter.classes,
+            labelStyle: _chipTextStyle(theme, selectedFilter == NoticeFilter.classes),
+            onSelected: enabled ? (_) => onSelect(NoticeFilter.classes) : null,
+          ),
         ],
       ),
     );
@@ -181,6 +230,55 @@ class _FilterChipRow extends StatelessWidget {
     return theme.textTheme.labelLarge?.copyWith(
       color: isSelected ? theme.colorScheme.primary : theme.colorScheme.onSurfaceVariant,
       fontWeight: isSelected ? FontWeight.w700 : FontWeight.w500,
+    );
+  }
+}
+
+class _SwipeableNoticeTile extends StatelessWidget {
+  const _SwipeableNoticeTile({super.key, required this.notice, required this.isExpanded, required this.onTap, required this.onSwipeToggleRead});
+
+  final Notice notice;
+  final bool isExpanded;
+  final VoidCallback onTap;
+  final Future<void> Function() onSwipeToggleRead;
+
+  @override
+  Widget build(BuildContext context) {
+    final theme = Theme.of(context);
+    final spacing = context.spacing;
+    final label = notice.isRead ? 'swipe.mark_unread'.tr() : 'swipe.mark_read'.tr();
+    final icon = notice.isRead ? Icons.mark_email_unread_outlined : Icons.mark_email_read_outlined;
+
+    return Dismissible(
+      key: ValueKey('dismiss_${notice.id}'),
+      direction: DismissDirection.horizontal,
+      confirmDismiss: (_) async {
+        await onSwipeToggleRead();
+        return false;
+      },
+      background: _buildSwipeBackground(theme, spacing, icon, label, Alignment.centerLeft),
+      secondaryBackground: _buildSwipeBackground(theme, spacing, icon, label, Alignment.centerRight),
+      child: NoticeCard(notice: notice, isExpanded: isExpanded, onTap: onTap),
+    );
+  }
+
+  Widget _buildSwipeBackground(ThemeData theme, AppSpacing spacing, IconData icon, String label, Alignment alignment) {
+    final isLeft = alignment == Alignment.centerLeft;
+    return Container(
+      alignment: alignment,
+      padding: EdgeInsets.symmetric(horizontal: spacing.xl),
+      decoration: BoxDecoration(color: theme.colorScheme.primaryContainer, borderRadius: BorderRadius.circular(spacing.radiusLg)),
+      child: Row(
+        mainAxisSize: MainAxisSize.min,
+        children: [
+          if (isLeft) ...[Icon(icon, color: theme.colorScheme.primary, size: 20), SizedBox(width: spacing.sm)],
+          Text(
+            label,
+            style: theme.textTheme.labelLarge?.copyWith(color: theme.colorScheme.primary, fontWeight: FontWeight.w700),
+          ),
+          if (!isLeft) ...[SizedBox(width: spacing.sm), Icon(icon, color: theme.colorScheme.primary, size: 20)],
+        ],
+      ),
     );
   }
 }
