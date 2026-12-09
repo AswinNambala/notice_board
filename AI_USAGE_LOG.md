@@ -46,3 +46,15 @@ This file records the prompts used while building `notice_board` ("Notice 101"),
 
 **Outcome:**
 - Added `material_ui`'s `GlobalMaterialLocalizations.delegate` and `cupertino_ui`'s `GlobalCupertinoLocalizations.delegate` alongside `...context.localizationDelegates` in `lib/main.dart` on `fix/bn-localization-delegates` and merged into `develop`.
+
+---
+
+## Prompt 4
+
+**Tool / Assistant:** Antigravity
+
+**Prompt:**
+> Remove the filter/tune options from the top-right sheet and only keep the language change option (keeping the All/Unread/Exams/Classes filter chips row).
+
+**Outcome:**
+- Replaced the top-right `Icons.tune_rounded` button and `NoticeDebugSheet` with `Icons.language_rounded` and `NoticeLanguageSheet` (English / বাংলা only) on `chore/language-only-menu` and merged into `develop`.
