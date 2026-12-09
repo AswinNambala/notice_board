@@ -22,3 +22,15 @@ This file records the prompts used while building `notice_board` ("Notice 101"),
 - Implemented `NoticesController` (Riverpod 3 codegen), `NoticesScreen`, expandable `NoticeCard`, shimmer `NoticeSkeletonList`, Empty/Unread-Empty/Error views, debug/language sheet, `GoRouter`, and 6 controller unit tests on `feature/notices-presentation`.
 - Added bonus category chips (`Exams`, `Classes`), horizontal swipe to mark read/unread with undo, attachment link chips, and 2 additional controller unit tests on `feature/notices-bonus`.
 - Added `README.md` and this `AI_USAGE_LOG.md` on `feature/docs-and-readme`.
+
+---
+
+## Prompt 2
+
+**Tool / Assistant:** Antigravity
+
+**Prompt:**
+> Shared Gradle build error: `Your project's Android Gradle Plugin version (Android Gradle Plugin version 9.1.0) is lower than Flutter's minimum supported version of Android Gradle Plugin version 9.1.1. Please upgrade your Android Gradle Plugin version.`
+
+**Outcome:**
+- Upgraded `com.android.application` from `9.1.0` to `9.1.1` in `android/settings.gradle.kts` on `fix/upgrade-agp-version` and merged into `develop`.
