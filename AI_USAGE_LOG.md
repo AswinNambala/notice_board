@@ -70,3 +70,15 @@ This file records the prompts used while building `notice_board` ("Notice 101"),
 
 **Outcome:**
 - Added `ThemeModeController` (`theme_mode_provider.dart`), wired `themeMode` in `lib/main.dart`, added a light/dark mode toggle `IconButton` with localized EN/BN tooltips in `NoticesScreen`, and added a unit test on `feature/theme-mode-toggle` merged into `develop`.
+
+---
+
+## Prompt 6
+
+**Tool / Assistant:** Antigravity
+
+**Prompt:**
+> Added screenshots in `assets/screenshots`; embed them in `README.md` and update the documentation.
+
+**Outcome:**
+- Embedded `shimmer-loading.jpeg`, `notice-page.jpeg`, `unread-empty-page.jpeg`, and `bangla-language.jpeg` in `README.md`, updated the README to reflect the theme toggle, language switcher, AGP 9.1.1, and Flutter 3.50 localization delegates, and merged `docs/add-screenshots-readme` into `develop`.
