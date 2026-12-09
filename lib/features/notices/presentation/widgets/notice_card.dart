@@ -3,6 +3,7 @@ import 'package:material_ui/material_ui.dart';
 import 'package:notice_board/core/theme/app_theme_extension.dart';
 import 'package:notice_board/features/notices/domain/entities/notice.dart';
 import 'package:notice_board/features/notices/presentation/utils/notice_time_formatter.dart';
+import 'package:url_launcher/url_launcher.dart';
 
 class NoticeCard extends StatelessWidget {
   const NoticeCard({super.key, required this.notice, required this.isExpanded, required this.onTap});
@@ -102,6 +103,19 @@ class NoticeCard extends StatelessWidget {
                               Divider(height: 1, color: cardBorder),
                               SizedBox(height: spacing.md),
                               Text(notice.bodyForLocale(languageCode), style: theme.textTheme.bodyMedium?.copyWith(color: theme.colorScheme.onSurface, height: 1.5)),
+                              if (notice.attachmentUrl != null) ...[
+                                SizedBox(height: spacing.md),
+                                ActionChip(
+                                  avatar: Icon(Icons.attach_file_rounded, size: 18, color: theme.colorScheme.primary),
+                                  label: Text(
+                                    'attachment.open'.tr(),
+                                    style: theme.textTheme.labelMedium?.copyWith(color: theme.colorScheme.primary, fontWeight: FontWeight.w600),
+                                  ),
+                                  backgroundColor: theme.colorScheme.primaryContainer,
+                                  side: BorderSide.none,
+                                  onPressed: () => _openAttachment(context, notice.attachmentUrl!),
+                                ),
+                              ],
                             ],
                           ),
                         )
@@ -113,6 +127,15 @@ class NoticeCard extends StatelessWidget {
         ),
       ),
     );
+  }
+
+  Future<void> _openAttachment(BuildContext context, String rawUrl) async {
+    final uri = Uri.tryParse(rawUrl);
+    if (uri == null) return;
+    final launched = await launchUrl(uri, mode: LaunchMode.externalApplication);
+    if (!launched && context.mounted) {
+      ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text('attachment.open_failed'.tr())));
+    }
   }
 
   String _categoryLabelKey(NoticeCategory category) {

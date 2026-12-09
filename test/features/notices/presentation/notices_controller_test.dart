@@ -214,5 +214,31 @@ void main() {
       await container.read(noticesControllerProvider.notifier).reload();
       expect(container.read(noticesControllerProvider).requireValue.notices.length, 3);
     });
+
+    test('filters notices by Exams and Classes categories', () async {
+      await container.read(noticesControllerProvider.future);
+
+      container.read(noticesControllerProvider.notifier).selectFilter(NoticeFilter.exams);
+      expect(container.read(noticesControllerProvider).requireValue.filteredNotices.map((n) => n.id), ['n_003']);
+
+      container.read(noticesControllerProvider.notifier).selectFilter(NoticeFilter.classes);
+      expect(container.read(noticesControllerProvider).requireValue.filteredNotices.map((n) => n.id), ['n_001']);
+    });
+
+    test('optimistically marks read notice unread and rolls back on failure', () async {
+      await container.read(noticesControllerProvider.future);
+
+      await container.read(noticesControllerProvider.notifier).markAsUnread('n_002');
+      expect(container.read(noticesControllerProvider).requireValue.notices.firstWhere((n) => n.id == 'n_002').isRead, isFalse);
+      expect(container.read(noticesControllerProvider).requireValue.unreadCount, 3);
+
+      await container.read(noticesControllerProvider.notifier).markAsRead('n_002');
+      repository.shouldFailSave = true;
+      await container.read(noticesControllerProvider.notifier).markAsUnread('n_002');
+
+      final rolledBack = container.read(noticesControllerProvider).requireValue;
+      expect(rolledBack.notices.firstWhere((n) => n.id == 'n_002').isRead, isTrue);
+      expect(rolledBack.feedback?.kind, NoticeFeedbackKind.markUnreadFailed);
+    });
   });
 }

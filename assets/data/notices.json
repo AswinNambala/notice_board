@@ -58,7 +58,8 @@
       "body_en": "The half-yearly examination routine is now published. Check your subject dates and room numbers carefully.",
       "body_bn": "অর্ধবার্ষিক পরীক্ষার রুটিন প্রকাশিত হয়েছে। আপনার বিষয়ের তারিখ এবং কক্ষ নম্বর ভালোভাবে দেখে নিন।",
       "published_at": "08:15:00",
-      "is_read": false
+      "is_read": false,
+      "attachment_url": "https://example.edu/notices/exam-routine-2026.pdf"
     },
     {
       "id": "n_007",
@@ -68,7 +69,8 @@
       "body_en": "An extra Physics problem-solving session has been scheduled for Thursday at 6 PM.",
       "body_bn": "বৃহস্পতিবার সন্ধ্যা ৬টায় পদার্থবিজ্ঞানের একটি অতিরিক্ত সমস্যা সমাধান ক্লাস নির্ধারিত হয়েছে।",
       "published_at": "10:20:00",
-      "is_read": false
+      "is_read": false,
+      "attachment_url": "https://example.edu/classes/physics-live"
     },
     {
       "id": "n_008",
