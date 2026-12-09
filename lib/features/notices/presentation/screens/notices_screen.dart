@@ -6,7 +6,7 @@ import 'package:notice_board/features/notices/domain/entities/notice.dart';
 import 'package:notice_board/features/notices/presentation/providers/notices_controller.dart';
 import 'package:notice_board/features/notices/presentation/utils/notice_time_formatter.dart';
 import 'package:notice_board/features/notices/presentation/widgets/notice_card.dart';
-import 'package:notice_board/features/notices/presentation/widgets/notice_debug_sheet.dart';
+import 'package:notice_board/features/notices/presentation/widgets/notice_language_sheet.dart';
 import 'package:notice_board/features/notices/presentation/widgets/notice_skeleton_list.dart';
 import 'package:notice_board/features/notices/presentation/widgets/notice_state_views.dart';
 
@@ -54,7 +54,7 @@ class NoticesScreen extends ConsumerWidget {
         ),
         actions: [
           TextButton(onPressed: canMarkAllRead ? () => ref.read(noticesControllerProvider.notifier).markAllAsRead() : null, child: Text('notices.mark_all_read'.tr())),
-          IconButton(tooltip: 'debug.tooltip'.tr(), icon: const Icon(Icons.tune_rounded), onPressed: () => _openDebugSheet(context)),
+          IconButton(tooltip: 'debug.language'.tr(), icon: const Icon(Icons.language_rounded), onPressed: () => _openLanguageSheet(context)),
           SizedBox(width: spacing.xs),
         ],
       ),
@@ -109,8 +109,8 @@ class NoticesScreen extends ConsumerWidget {
     );
   }
 
-  void _openDebugSheet(BuildContext context) {
-    showModalBottomSheet<void>(context: context, builder: (_) => const NoticeDebugSheet());
+  void _openLanguageSheet(BuildContext context) {
+    showModalBottomSheet<void>(context: context, builder: (_) => const NoticeLanguageSheet());
   }
 
   Future<void> _handleSwipeToggleRead(BuildContext context, WidgetRef ref, Notice notice) async {
