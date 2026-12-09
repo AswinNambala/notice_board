@@ -1,0 +1,24 @@
+# AI Usage Log
+
+This file records the prompts used while building `notice_board` ("Notice 101"), one by one.
+
+---
+
+## Prompt 1
+
+**Tool / Assistant:** Antigravity
+
+**Prompt:**
+> Build a Flutter project named `notice_board` ("Notice 101"): a small notice board on a single screen. Students see notices, unread ones stand out, and tapping a notice opens it in place (the card expands to show the full text) and marks it read straight away. A failed save must roll back kindly. Finishing the core well matters more than starting everything. Do not add anything beyond what is listed here.
+>
+> - Stack: Latest stable Flutter, Dart 3, `flutter_riverpod` with `riverpod_annotation` codegen, `go_router`, `dio`, `freezed`, `easy_localization` (EN & BN), light/dark theme tokens, mock data only, `features/<name>/{data,domain,presentation}` with zero data imports in screens, `flutter analyze` clean, formatter page width 170 and max line length < 170.
+> - Core features: single screen, All/Unread filter chips + unread count badge, in-place expansion + optimistic mark-as-read, optimistic Mark all read, friendly rollback snackbar with RETRY, double-tap protection, pull to refresh, 5-second loading skeletons, Empty state ("No notices yet"), Unread empty state ("You're all caught up"), Error state when offline with Retry, persisted read state across restarts, one-time debug failure switches (no random errors), 12 mock notices (5 exact + 7 more in EN & BN).
+> - Bonus features: Category filter chips (Exams, Classes), swipe to mark read/unread with undo, attachment chip when a notice has a link.
+> - Git workflow: feature branches from `develop`, pushed to remote, merged directly into `develop` (never commit/merge into `main`), unit tests only, clean analyze and format before every commit.
+
+**Outcome:**
+- Configured project dependencies, `analysis_options.yaml` (`page_width: 170`), light/dark theme extensions, EN/BN localization assets, and 12-notice mock JSON on `feature/project-setup`.
+- Implemented domain entities/contracts, Dio mock adapter (`MockNoticeDioAdapter`), SharedPreferences persistence, `NoticeRepositoryImpl`, and 12 unit tests on `feature/notices-data-domain`.
+- Implemented `NoticesController` (Riverpod 3 codegen), `NoticesScreen`, expandable `NoticeCard`, shimmer `NoticeSkeletonList`, Empty/Unread-Empty/Error views, debug/language sheet, `GoRouter`, and 6 controller unit tests on `feature/notices-presentation`.
+- Added bonus category chips (`Exams`, `Classes`), horizontal swipe to mark read/unread with undo, attachment link chips, and 2 additional controller unit tests on `feature/notices-bonus`.
+- Added `README.md` and this `AI_USAGE_LOG.md` on `feature/docs-and-readme`.
