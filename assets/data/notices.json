@@ -1,0 +1,124 @@
+{
+  "notices": [
+    {
+      "id": "n_001",
+      "category": "classes",
+      "title_en": "Class rescheduled",
+      "title_bn": "ক্লাসের সময় পরিবর্তন",
+      "body_en": "Tomorrow's Math class moves from 4 PM to 5 PM.",
+      "body_bn": "আগামীকালের গণিত ক্লাস বিকাল ৪টার বদলে ৫টায় হবে।",
+      "published_at": "09:45:00",
+      "is_read": false
+    },
+    {
+      "id": "n_002",
+      "category": "general",
+      "title_en": "Holiday notice",
+      "title_bn": "ছুটির বিজ্ঞপ্তি",
+      "body_en": "Classes will be off on Monday for the national holiday.",
+      "body_bn": "জাতীয় ছুটির কারণে সোমবার ক্লাস বন্ধ থাকবে।",
+      "published_at": "11:59:59",
+      "is_read": true
+    },
+    {
+      "id": "n_003",
+      "category": "exams",
+      "title_en": "Exam reminder",
+      "title_bn": "পরীক্ষার অনুস্মারক",
+      "body_en": "Model Test 2 starts tomorrow at 10 AM. Be ready 10 minutes early.",
+      "body_bn": "মডেল টেস্ট ২ আগামীকাল সকাল ১০টায় শুরু হবে। ১০ মিনিট আগে প্রস্তুত থাকুন।",
+      "published_at": "16:00:01",
+      "is_read": false
+    },
+    {
+      "id": "n_004",
+      "category": "general",
+      "title_en": "App update available",
+      "title_bn": "অ্যাপের নতুন সংস্করণ এসেছে",
+      "body_en": "Update the app to get the latest fixes and features.",
+      "body_bn": "সর্বশেষ ফিক্স ও ফিচার পেতে অ্যাপ আপডেট করুন।",
+      "published_at": "17:30:00",
+      "is_read": true
+    },
+    {
+      "id": "n_005",
+      "category": "classes",
+      "title_en": "Live class recording available",
+      "title_bn": "লাইভ ক্লাসের রেকর্ডিং পাওয়া যাচ্ছে",
+      "body_en": "Yesterday's English class recording is now available.",
+      "body_bn": "গতকালের ইংরেজি ক্লাসের রেকর্ডিং এখন পাওয়া যাচ্ছে।",
+      "published_at": "19:00:00",
+      "is_read": true
+    },
+    {
+      "id": "n_006",
+      "category": "exams",
+      "title_en": "Exam routine published",
+      "title_bn": "পরীক্ষার রুটিন প্রকাশিত হয়েছে",
+      "body_en": "The half-yearly examination routine is now published. Check your subject dates and room numbers carefully.",
+      "body_bn": "অর্ধবার্ষিক পরীক্ষার রুটিন প্রকাশিত হয়েছে। আপনার বিষয়ের তারিখ এবং কক্ষ নম্বর ভালোভাবে দেখে নিন।",
+      "published_at": "08:15:00",
+      "is_read": false
+    },
+    {
+      "id": "n_007",
+      "category": "classes",
+      "title_en": "New live class added",
+      "title_bn": "নতুন লাইভ ক্লাস যুক্ত হয়েছে",
+      "body_en": "An extra Physics problem-solving session has been scheduled for Thursday at 6 PM.",
+      "body_bn": "বৃহস্পতিবার সন্ধ্যা ৬টায় পদার্থবিজ্ঞানের একটি অতিরিক্ত সমস্যা সমাধান ক্লাস নির্ধারিত হয়েছে।",
+      "published_at": "10:20:00",
+      "is_read": false
+    },
+    {
+      "id": "n_008",
+      "category": "general",
+      "title_en": "Fee reminder",
+      "title_bn": "ফি পরিশোধের অনুস্মারক",
+      "body_en": "Please submit this month's tuition fee before the 15th to avoid a late fine.",
+      "body_bn": "বিলম্ব জরিমানা এড়াতে এই মাসের ১৫ তারিখের মধ্যে টিউশন ফি জমা দিন।",
+      "published_at": "12:30:00",
+      "is_read": true
+    },
+    {
+      "id": "n_009",
+      "category": "exams",
+      "title_en": "Practical lab schedule",
+      "title_bn": "ব্যবহারিক ল্যাবের সময়সূচি",
+      "body_en": "Chemistry practical groups A and B will report to Lab 2 on Wednesday morning at 9 AM.",
+      "body_bn": "রসায়ন ব্যবহারিক গ্রুপ এ এবং বি বুধবার সকাল ৯টায় ল্যাব ২-এ উপস্থিত থাকবে।",
+      "published_at": "13:45:00",
+      "is_read": false
+    },
+    {
+      "id": "n_010",
+      "category": "classes",
+      "title_en": "Science club orientation",
+      "title_bn": "বিজ্ঞান ক্লাব পরিচিতি সভা",
+      "body_en": "Interested students are invited to the Science Club orientation in Room 304 after the last period.",
+      "body_bn": "আগ্রহী শিক্ষার্থীদের শেষ পিরিয়ডের পর কক্ষ ৩০৪-এ বিজ্ঞান ক্লাবের পরিচিতি সভায় আমন্ত্রণ জানানো হচ্ছে।",
+      "published_at": "14:10:00",
+      "is_read": true
+    },
+    {
+      "id": "n_011",
+      "category": "general",
+      "title_en": "Library book return",
+      "title_bn": "লাইব্রেরির বই ফেরত",
+      "body_en": "All borrowed library books must be returned or renewed by Friday afternoon.",
+      "body_bn": "ধার নেওয়া সব লাইব্রেরি বই শুক্রবার বিকেলের মধ্যে ফেরত দিতে বা নবায়ন করতে হবে।",
+      "published_at": "15:25:00",
+      "is_read": true
+    },
+    {
+      "id": "n_012",
+      "category": "exams",
+      "title_en": "Mock test results out",
+      "title_bn": "মক টেস্টের ফলাফল প্রকাশিত",
+      "body_en": "Results for Model Test 1 are now available. Review your answer scripts with your subject teacher.",
+      "body_bn": "মডেল টেস্ট ১-এর ফলাফল এখন পাওয়া যাচ্ছে। বিষয় শিক্ষকের সাথে আপনার উত্তরপত্র পর্যালোচনা করুন।",
+      "published_at": "18:05:00",
+      "is_read": false
+    }
+  ]
+}
