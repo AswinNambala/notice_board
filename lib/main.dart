@@ -5,6 +5,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:notice_board/core/router/app_router.dart';
 import 'package:notice_board/core/theme/app_theme.dart';
+import 'package:notice_board/core/theme/theme_mode_provider.dart';
 import 'package:notice_board/features/notices/data/datasources/connectivity_checker.dart';
 import 'package:notice_board/features/notices/data/datasources/mock_notice_dio_adapter.dart';
 import 'package:notice_board/features/notices/data/datasources/notice_local_storage.dart';
@@ -37,17 +38,18 @@ Future<void> main() async {
   );
 }
 
-class NoticeBoardApp extends StatelessWidget {
+class NoticeBoardApp extends ConsumerWidget {
   const NoticeBoardApp({super.key});
 
   @override
-  Widget build(BuildContext context) {
+  Widget build(BuildContext context, WidgetRef ref) {
+    final themeMode = ref.watch(themeModeControllerProvider);
     return MaterialApp.router(
       debugShowCheckedModeBanner: false,
       onGenerateTitle: (context) => 'app_title'.tr(),
       theme: AppTheme.light,
       darkTheme: AppTheme.dark,
-      themeMode: ThemeMode.system,
+      themeMode: themeMode,
       localizationsDelegates: [...context.localizationDelegates, GlobalMaterialLocalizations.delegate, GlobalCupertinoLocalizations.delegate],
       supportedLocales: context.supportedLocales,
       locale: context.locale,

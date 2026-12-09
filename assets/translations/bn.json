@@ -57,6 +57,10 @@
     "english": "English",
     "bangla": "বাংলা"
   },
+  "theme": {
+    "switch_to_light": "লাইট মোডে যান",
+    "switch_to_dark": "ডার্ক মোডে যান"
+  },
   "time": {
     "just_now": "এইমাত্র",
     "minutes_ago": "{count} মি. আগে",

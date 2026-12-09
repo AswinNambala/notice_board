@@ -2,6 +2,7 @@ import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:notice_board/core/theme/app_theme_extension.dart';
+import 'package:notice_board/core/theme/theme_mode_provider.dart';
 import 'package:notice_board/features/notices/domain/entities/notice.dart';
 import 'package:notice_board/features/notices/presentation/providers/notices_controller.dart';
 import 'package:notice_board/features/notices/presentation/utils/notice_time_formatter.dart';
@@ -54,6 +55,11 @@ class NoticesScreen extends ConsumerWidget {
         ),
         actions: [
           TextButton(onPressed: canMarkAllRead ? () => ref.read(noticesControllerProvider.notifier).markAllAsRead() : null, child: Text('notices.mark_all_read'.tr())),
+          IconButton(
+            tooltip: theme.brightness == Brightness.dark ? 'theme.switch_to_light'.tr() : 'theme.switch_to_dark'.tr(),
+            icon: Icon(theme.brightness == Brightness.dark ? Icons.light_mode_outlined : Icons.dark_mode_outlined),
+            onPressed: () => ref.read(themeModeControllerProvider.notifier).toggle(theme.brightness),
+          ),
           IconButton(tooltip: 'debug.language'.tr(), icon: const Icon(Icons.language_rounded), onPressed: () => _openLanguageSheet(context)),
           SizedBox(width: spacing.xs),
         ],
