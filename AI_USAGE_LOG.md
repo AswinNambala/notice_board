@@ -58,3 +58,15 @@ This file records the prompts used while building `notice_board` ("Notice 101"),
 
 **Outcome:**
 - Replaced the top-right `Icons.tune_rounded` button and `NoticeDebugSheet` with `Icons.language_rounded` and `NoticeLanguageSheet` (English / বাংলা only) on `chore/language-only-menu` and merged into `develop`.
+
+---
+
+## Prompt 5
+
+**Tool / Assistant:** Antigravity
+
+**Prompt:**
+> Add theme mode change icon in the notice page for light and dark mode.
+
+**Outcome:**
+- Added `ThemeModeController` (`theme_mode_provider.dart`), wired `themeMode` in `lib/main.dart`, added a light/dark mode toggle `IconButton` with localized EN/BN tooltips in `NoticesScreen`, and added a unit test on `feature/theme-mode-toggle` merged into `develop`.

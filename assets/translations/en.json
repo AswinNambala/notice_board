@@ -57,6 +57,10 @@
     "english": "English",
     "bangla": "বাংলা"
   },
+  "theme": {
+    "switch_to_light": "Switch to light mode",
+    "switch_to_dark": "Switch to dark mode"
+  },
   "time": {
     "just_now": "Just now",
     "minutes_ago": "{count} m ago",
